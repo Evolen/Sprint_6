@@ -7,8 +7,7 @@ from data import OrderTestTwo
 
 class TestOrder:
 
-    @allure.title("Тест успешного заказа")
-    @allure.description("Проверка заполнения формы заказа")
+    @allure.title("Тест успешного заказа через кнопку Заказать в Header")    
     def test_click_order_header_button(self, driver, cookie):
         
         order_page = OrderPage(driver)
@@ -24,7 +23,8 @@ class TestOrder:
         order_page.click_order_confirmation()        
         order = order_page.check_order_complete()
         assert order == "Посмотреть статус"
-        
+      
+    @allure.title("Тест успешного заказа через кнопку Заказать в середине страницы")     
     def test_order_button(self, driver, cookie):
         order_page = OrderPage(driver)
         order_page.click_order_button()
@@ -42,14 +42,14 @@ class TestOrder:
 
 class TestLogo:
     
-    @allure.title("Тест перехода на другую страницу при нажатиии на логотип")
-    @allure.description("Проверка перехода на другую страницу через логотип")
+    @allure.title("Тест перехода на основную страницу при нажатиии на логотип Самокат")    
     def test_click_logo_scooter(self, driver, cookie):
         order_page = OrderPage(driver)
         order_page.click_order_header_button()
         main_page = order_page.check_click_logo_scooter()        
         assert main_page == 'УЧЕБНЫЙ ТРЕНАЖЕР'
-        
+
+    @allure.title("Тест перехода на страницу Дзен при нажатиии на логотип Яндекс")     
     def test_click_logo_yandex(self, driver, cookie):
         order_page = OrderPage(driver)
         dzen_page = 'https://dzen.ru/?yredirect=true'
