@@ -1,5 +1,6 @@
 import pytest
 import requests
+from pages.base_page import BasePage
 from selenium import webdriver
 
 from selenium.webdriver.firefox.service import Service
@@ -19,8 +20,8 @@ def driver():
 
 @pytest.fixture()
 def cookie(driver):
-    driver.find_element(*LocatorsCookie.COOKIE).click()     
-    return True     
+    base_page = BasePage(driver)
+    base_page.click_on_element(LocatorsCookie.COOKIE)
 
      
              
